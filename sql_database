@@ -1,0 +1,296 @@
+create database Hello;
+use Hello
+create table Hi(
+name varchar(20) not null,
+id int);
+select * from Hi;
+alter table Hi add dept varchar (10);
+alter table Hi drop column dept;
+insert into Hi values('Reshma',103,'ECE');
+insert into Hi(name,id) values ( 'Iniya',101);
+truncate table Hi;
+delete from Hi where dept='ECE'
+
+
+create database CanteenLab;
+use CanteenLab;
+create table Menu(ItemId int, ItemName varchar(100),Price int)
+insert into Menu values(1,'Samosa',15),(2,'Sandwich',50),(3,'Juice',30)
+select * from Menu
+alter table Menu Add category varchar (200)
+insert into Menu(category) values ('snacks') where ItemName='Samosa' 
+update Menu set category='snacks' where ItemName='Samosa'
+update Menu set category='Dish' where ItemName='Sandwich'
+update Menu set category='Fresh juice' where ItemName='Juice'
+update Menu set Price=40 where ItemName='Sandwich'
+
+
+create database testdb1
+use testdb1
+create table Employees(
+empId int,
+Fullname varchar(255),
+dept varchar(50)
+) 
+insert into Employees values (1, 'Ram','EEC')
+insert into Employees values (3, 'Ravan','ECE')
+Select * from Employees
+create login testuser22 with password='EEEEE'
+create user Reshma for login testuser22
+grant select on Employees to Reshma
+grant insert on Employees to Reshma
+execute as user='Reshma'
+insert into Employees values (3, 'Reshma','EEC')
+revert
+select COUNT(distinct Fullname) as employee_Count from Employees
+select * from Employees order by Fullname 
+update Employees set empId=4 where Fullname='Reshma'
+
+Select top (3) * from Employees Order by Fullname desc
+create table person1(per_id int unique , skill int, DOJ datetime)
+insert into person1 values(1,34,'2005-04-06 ')
+select * from person1  
+drop table person1
+insert into person1 values(3,34,'2005-04-5 04:05:45')
+
+
+update datatype
+add constraint arss primary key for person1(per_id)
+create table 
+
+
+create database hi
+create table custo(
+id int primary key ,
+name varchar (30),
+age int)
+insert into custo values (3,'say',30),(4,'siya',20)
+insert into custo(name,age)values ('say',30)
+insert into custo(name,age)values ('siya',20)
+select *from custo
+select age,Max(name) as fullname from custo group by age order by age 
+
+drop table custo
+use hi
+
+create table stu(
+id int primary key,
+name varchar)
+drop table stu,stu1
+
+create table stu1(
+id1 int references stu(id),
+dept varchar(30))
+
+insert into stu(name) values ('h')   
+insert into stu1(dept) values ('ECE')
+select *from stu1
+select *from stu
+
+select nullif(11,cast(12.6 as int))as result
+create table mit(
+id int Primary key identity,
+first_name varchar(255),
+last_name varchar (30),
+phone int,
+email varchar(50)
+)
+insert into mit(first_name,last_name,email) values ('John','doe','kdld@kgkg.com'),
+('john','doe',98538943,'ksdfkfsd@fjnfd'),('david','orange',9753288,'kjgih@hrr')
+select id,first_name,last_name,phone,email from mit where nullif(98538943,phone) is null
+declare  @a int =10, @b int =20
+select nullif(@a,@b)as ab
+select year(getdate()) as year, month(getdate()) as month, day(getdate()) as day from mit
+
+
+
+create database day_4
+create table tab1(
+id int,
+name varchar(50))
+insert into tab1 values(1,'Ram'),(2,'rajan'),(3,'Ravi')
+select * from tab1
+create table tab2(
+id int,
+name varchar(40))
+
+insert into tab2 values(3,'Ravi'),(4,'Raghu'),(5,'Rohan')
+select * from tab2
+select * from tab1 union select * from tab2
+select * from tab1 union all select * from tab2 where name like '%r'
+select * from tab1 intersect select * from tab2
+select * from tab1 except select * from tab2 
+alter table tab1 add dept varchar(20) 
+alter table tab2 add COMPANY varchar(20)
+update tab2 set COMPANY = 'AXX' where id=3
+update tab1 set dept = 'ECC' where id=1
+select tab1.dept,tab2.COMPANY from tab1 full join tab2 on tab1.id=tab2.id
+select t.dept,tab2.COMPANY from tab1 as t cross join tab2 
+declare @boo
+create table booleantable(
+id int,
+bool bit)
+insert into booleantable values (1,0),(2,1),(3,null),(4,3)
+insert into booleantable values (6,03.0)
+select * from booleantable
+use day_4
+select distinct bool from booleantable
+
+create database sampledb
+create table Cust1(
+custId int primary key,
+custname varchar(100),
+contact int,
+country varchar(50))
+insert into Cust1 values(1,'suba',763287,'India'),(2,'sandhya',958392,'Australia')
+create procedure GETCustomerByCountry 
+@County varchar(50)
+as
+begin
+select custname, contact from Cust1 where country=@County
+end
+exec GETCustomerByCountry @County='India'
+
+select * from Cust1
+create procedure GETCustomer 
+@County varchar(50)
+as
+begin
+select count(*) from Cust1 where country=@County
+end
+select * from Cust1
+
+use sampledb
+select SYSDATETIME() as 'datetime';
+select SYSDATETIMEOFFSET() as 'datetimeoffset';
+select SYSUTCDATETIME() as 'datetimeutc';
+select GETDATE() as 'dateandtime';
+select CURRENT_TIMESTAMP as 'dateandtime'
+select datename(YEAR,GETDATE()) as 'year'
+select datename(quarter,GETDATE()) as 'quarter'
+select datename(month,GETDATE()) as 'month'
+select datename(dayofyear,GETDATE()) as 'dayofyear'
+select datename(day,GETDATE()) as 'day'
+select datename(week,GETDATE()) as 'week'
+select datename(weekday,GETDATE()) as 'day of week'
+select datename(hour,GETDATE()) as 'hour'
+select datename(minute,GETDATE()) as 'minute'
+select datename(second,GETDATE()) as 'sec'
+select datename(MILLISECOND,GETDATE()) as 'millisecond'
+select datename(MICROSECOND,GETDATE()) as 'microsec'
+select datename(NANOSECOND,GETDATE()) as 'nanosec'
+select datename(ISO_WEEK,GETDATE()) as 'iso_week'
+
+select datepart(YEAR,GETDATE()) as 'year'
+select datepart(quarter,GETDATE()) as 'quarter'
+select datepart(month,GETDATE()) as 'month'
+select datepart(dayofyear,GETDATE()) as 'dayofyear'
+select datepart(day,GETDATE()) as 'day'
+select datepart(week,GETDATE()) as 'week'
+select datepart(weekday,GETDATE()) as 'day of week'
+select datepart(hour,GETDATE()) as 'hour'
+select datepart(minute,GETDATE()) as 'minute'
+select datepart(second,GETDATE()) as 'sec'
+select datepart(MILLISECOND,GETDATE()) as 'millisecond'
+select datepart(MICROSECOND,GETDATE()) as 'microsec'
+select datepart(NANOSECOND,GETDATE()) as 'nanosec'
+select datepart(ISO_WEEK,GETDATE()) as 'iso_week'
+
+select DATEADD(day,1,getdate()) as 'dateplus1'
+
+create table stu_1nf(
+stuid int,
+stuname varchar(50),
+course varchar(40));
+insert into stu_1nf values (1,'Alice','Maths'),(1,'Alice','Science'),(2,'Bob','Social')
+select * from stu_1nf
+create table stu_2nf(
+stuid int primary key,
+stuname varchar(50),
+city varchar(50))
+
+create table stuco_2nf(
+stuid int,
+course varchar(50),
+foreign key(stuid) references stu_2nf(stuid))
+insert into stu_2nf values (1,'Sowmi','chennai'),(2,'Bob','Delhi'),(3,'Alice','Mumbai')
+insert into stuco_2nf values (1,'Maths'),(2,'Science'),(3,'Social')
+select * into stuco_2nf 
+select * into stu_2nf
+--student
+create database spider
+use spider;
+create table stud1(
+stu_id int primary key,
+gender varchar check (gender in  ('M','F')),--1
+name varchar(50),
+email varchar (50) unique,
+phone int,
+dob date)
+drop table stud1
+insert into stud1 values (1,'F','Yuva','rijdijd@udfud',708869,'2006-01-25'),
+(2,'M','Hari','sdjd@ks',943890,'2005-05-22');
+--enrollment
+create table enrollment( 
+stu_id int,
+course_id int,
+enroll int primary key, 
+grade varchar,
+enroll_date date,
+ foreign key(stu_id) references stud1(stu_id),--2
+foreign key (course_id) references course(course_id))
+select * from enrollment
+select * from stud1
+--course
+create table course(
+course_id int primary key,
+course_name varchar(50),
+credits int,
+fee decimal (18,2) )
+select * from course
+insert into course values(1,'ECE',9,899.0),(2,'EEE',8,908.9)
+--instructor
+create table instructor(
+instruct_id int primary key,
+name varchar(50),
+email varchar(50)
+)
+insert into instructor values (1,'Ram','sfjhf@jsd'),(2,'Rajan','hisf@js')
+select * from instructor
+--payment
+create table payment(
+stu_id int,
+pay_id int,
+foreign key(stu_id) references stud1(stu_id),
+amount int check(amount>0), --4
+pay_date date)
+select * from payment
+insert into payment values(1,1,94393,'2022-05-05'),(2,2,937390,'2022-05-13')
+--course-instructor
+create table course_instruct(
+course_id int,
+instruct_id int,
+foreign key(course_id) references course(course_id),
+foreign key(instruct_id) references instructor(instruct_id)
+)
+insert into course_instruct values(1,1),(2,2)
+update stud1 set email='jfjdfjods@kjsfjsd' where stu_id =2 --6
+alter table stud1 add city varchar(50) --5
+alter table instructor add phone int 
+alter table instructor add constraint abc unique(phone)--3
+select * from instructor
+delete from enrollment where grade is null --7
+--8
+drop table payment
+--9
+truncate table enrollment  
+--10
+select SUM(amount) as total_amount from payment
+--11
+select COUNT(distinct course_name) as count_course from course
+--12
+select avg(credits) as avg_credits from course
+select max(credits) as max_credits from course
+select min(credits) as min_credits from course
+--13
+select name from stud1 where name like 'A%'
